@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Anthony | Web Engineering Portfolio</title>
+    <meta name="description" content="Full-stack web engineering portfolio and interactive skills showcase">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0d12;
+            --panel: #151923;
+            --panel2: #1c2230;
+            --text: #f4f6fa;
+            --muted: #9ca7bb;
+            --line: #303848;
+            --accent: #86efac;
+            --accent2: #7dd3fc;
+            --shadow: #0005;
+            color-scheme: dark
+        }
+
+        [data-theme=light] {
+            --bg: #f7f9fc;
+            --panel: #fff;
+            --panel2: #edf3f8;
+            --text: #172033;
+            --muted: #58677e;
+            --line: #dce4ee;
+            --accent: #087b50;
+            --accent2: #0369a1;
+            --shadow: #23314a12;
+            color-scheme: light
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 1rem 'DM Sans', sans-serif
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button,
+        input {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px
+        }
+
+        .wrap {
+            width: 90vw;
+            max-width: 1500px;
+            margin: auto
+        }
+
+        .top {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: var(--bg);
+            border-bottom: 1px solid var(--line)
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            min-height: 4.5rem
+        }
+
+        .brand {
+            font: 700 1.25rem 'Space Grotesk';
+            letter-spacing: -.05em
+        }
+
+        .brand b {
+            color: var(--accent)
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 1.6rem;
+            margin-left: auto
+        }
+
+        .navlinks a {
+            font-size: .88rem;
+            color: var(--muted)
+        }
+
+        .navlinks a:hover {
+            color: var(--accent)
+        }
+
+        .theme,
+        .button,
+        .chip {
+            border: 1px solid var(--line);
+            border-radius: .75rem;
+            padding: .7rem 1rem;
+            background: var(--panel);
+            color: var(--text)
+        }
+
+        .theme {
+            white-space: nowrap
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            gap: .65rem;
+            font-weight: 700
+        }
+
+        .button.primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg)
+        }
+
+        [data-theme=light] .button.primary {
+            color: white
+        }
+
+        .button:hover,
+        .chip:hover {
+            border-color: var(--accent)
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.5fr .9fr;
+            align-items: center;
+            gap: 3rem;
+            padding: 7rem 0 6rem
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: .8rem;
+            letter-spacing: .17em;
+            text-transform: uppercase;
+            font-weight: 700
+        }
+
+        .hero h1 {
+            font: 700 clamp(2.7rem, 5.4vw, 5.6rem)/1.06 'Space Grotesk';
+            letter-spacing: -.065em;
+            margin: 1.3rem 0
+        }
+
+        .hero h1 span {
+            color: var(--accent)
+        }
+
+        .lead {
+            color: var(--muted);
+            font-size: 1.1rem;
+            line-height: 1.75;
+            max-width: 44rem
+        }
+
+        .actions {
+            display: flex;
+            gap: .8rem;
+            flex-wrap: wrap;
+            margin-top: 2rem
+        }
+
+        .terminal {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 1.3rem;
+            overflow: hidden;
+            box-shadow: 0 20px 60px var(--shadow);
+            transform: rotate(2deg)
+        }
+
+        .termbar {
+            background: var(--panel2);
+            padding: 1rem;
+            display: flex;
+            gap: .4rem;
+            align-items: center;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .dot {
+            width: .65rem;
+            height: .65rem;
+            border-radius: 50%;
+            background: #ff6c6c
+        }
+
+        .dot:nth-child(2) {
+            background: #ffc65b
+        }
+
+        .dot:nth-child(3) {
+            background: #60d49a
+        }
+
+        .termbar span:last-child {
+            margin-left: auto;
+            color: var(--muted);
+            font-size: .75rem
+        }
+
+        .terminal pre {
+            padding: 1.7rem;
+            margin: 0;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font: clamp(.75rem, 1.1vw, .95rem)/1.85 ui-monospace, Consolas, monospace;
+            color: var(--text)
+        }
+
+        .green {
+            color: var(--accent)
+        }
+
+        .blue {
+            color: var(--accent2)
+        }
+
+        section {
+            padding: 3rem 0
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            align-items: end;
+            margin-bottom: 1.7rem
+        }
+
+        .section-head h2 {
+            font: 700 clamp(1.9rem, 3vw, 2.7rem) 'Space Grotesk';
+            letter-spacing: -.05em;
+            margin: .6rem 0
+        }
+
+        .section-head p {
+            color: var(--muted);
+            margin: 0;
+            line-height: 1.6
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 1.2rem;
+            padding: 1.6rem;
+            transition: transform .2s, border-color .2s
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent)
+        }
+
+        .card>i {
+            font-size: 1.8rem;
+            color: var(--accent2)
+        }
+
+        .card h3 {
+            font: 700 1.15rem 'Space Grotesk';
+            margin: 1.3rem 0 .6rem
+        }
+
+        .card p {
+            color: var(--muted);
+            line-height: 1.65;
+            font-size: .91rem
+        }
+
+        .tags {
+            display: flex;
+            gap: .45rem;
+            flex-wrap: wrap;
+            margin-top: 1.4rem
+        }
+
+        .tags span {
+            background: var(--panel2);
+            border: 1px solid var(--line);
+            border-radius: .4rem;
+            padding: .3rem .55rem;
+            font-size: .73rem;
+            color: var(--muted)
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem;
+            margin-bottom: 1.3rem
+        }
+
+        .chip {
+            font-size: .85rem
+        }
+
+        .chip.active {
+            background: var(--accent);
+            color: var(--bg);
+            border-color: var(--accent)
+        }
+
+        [data-theme=light] .chip.active {
+            color: white
+        }
+
+        .project {
+            display: flex;
+            flex-direction: column
+        }
+
+        .project .project-art {
+            border-radius: .8rem;
+            min-height: 9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--panel2), var(--bg));
+            border: 1px solid var(--line);
+            font-size: 3rem;
+            color: var(--accent2)
+        }
+
+        .project .link {
+            margin-top: auto;
+            padding-top: 1rem;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: .85rem
+        }
+
+        .note {
+            color: var(--muted);
+            font-size: .85rem;
+            margin-top: 1rem
+        }
+
+        .contact {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 1.3rem;
+            padding: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem
+        }
+
+        .contact h2 {
+            font: 700 2rem 'Space Grotesk';
+            margin: 0 0 .5rem
+        }
+
+        .contact p {
+            color: var(--muted);
+            margin: 0
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 2rem 0;
+            color: var(--muted);
+            font-size: .8rem;
+            margin-top: 4rem
+        }
+
+        footer .wrap {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem
+        }
+
+        @media(max-width:900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 4rem 0
+            }
+
+            .terminal {
+                transform: none
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        @media(max-width:600px) {
+            .navlinks {
+                display: none
+            }
+
+            .theme {
+                margin-left: auto
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .contact {
+                padding: 1.7rem;
+                display: block
+            }
+
+            .contact .button {
+                margin-top: 1.5rem
+            }
+
+            .hero {
+                padding: 3rem 0
+            }
+
+            .terminal pre {
+                font-size: .8rem
+            }
+
+            footer .wrap {
+                display: block
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="top">
+        <nav class="wrap"><a href="#home" class="brand">anthony<span style="color:var(--muted)"> </span><b>dev</b></a>
+            <div class="navlinks"><a href="#skills">Skills</a><a href="#projects">Projects</a><a
+                    href="#contact">Contact</a></div><button id="theme" class="theme" type="button"
+                aria-label="Switch theme"><i class="bi bi-sun"></i> Light mode</button>
+        </nav>
+    </header>
+    <main class="wrap" id="home">
+        <div class="hero">
+            <div>
+                <div class="eyebrow">Full-stack developer · Portfolio</div>
+                <h1>Building for the <span>modern web.</span></h1>
+                <p class="lead">I create thoughtful web experiences, robust APIs and connected data systems. Explore the
+                    technologies I work with and the kinds of solutions I build.</p>
+                <div class="actions"><a href="#projects" class="button primary">Explore projects <i
+                            class="bi bi-arrow-up-right"></i></a><a href="#skills" class="button">View technical skills
+                        <i class="bi bi-arrow-down"></i></a></div>
+            </div>
+            <div class="terminal" aria-label="Developer profile code illustration">
+                <div class="termbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>developer.ts</span>
+                </div>
+                <pre><span class="blue">const</span> developer = {
+  name: <span class="green">'Anthony'</span>,
+  focus: [
+    <span class="green">'Full-stack Web'</span>,
+    <span class="green">'API Architecture'</span>,
+    <span class="green">'Data Engineering'</span>
+  ],
+  approach: <span class="green">'Build with purpose'</span>,
+  status: <span class="green">'Always learning'</span>
+};</pre>
+            </div>
+        </div>
+        <section id="skills">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">01 / Expertise</div>
+                    <h2>What I work with</h2>
+                    <p>From polished interfaces to scalable backend systems.</p>
+                </div>
+            </div>
+            <div class="grid" id="skillsGrid"></div>
+        </section>
+        <section id="projects">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">02 / Selected work</div>
+                    <h2>Project showcase</h2>
+                    <p>Illustrative project concepts. Replace these with your own case studies and live links.</p>
+                </div>
+            </div>
+            <div class="filters" id="filters" aria-label="Filter projects"></div>
+            <div class="grid" id="projectsGrid"></div>
+            <p class="note">These cards are editable examples, not verified claims of completed projects.</p>
+        </section>
+        <section id="contact">
+            <div class="contact">
+                <div>
+                    <div class="eyebrow">03 / Let's connect</div>
+                    <h2>Have a project in mind?</h2>
+                    <p>Update this section with your preferred email, GitHub and professional profile links.</p>
+                </div><a class="button primary" href="mailto:antlaij@hotmail.com">Get in touch <i
+                        class="bi bi-envelope-arrow-up"></i></a>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap"><span>© <span id="year"></span> Anthony · Web engineering portfolio</span><span>Built with
+                semantic HTML, modern CSS and vanilla JavaScript.</span></div>
+    </footer>
+    <script>
+        'use strict';
+        // DATA: Edit these arrays to reflect your real expertise and projects.
+        const skills = [
+            { icon: 'bi-window', title: 'Frontend development', description: 'Responsive interfaces, reusable components and accessible user experiences.', tags: ['Angular', 'React / Next.js', 'TypeScript', 'HTML & CSS', 'Web Component'] },
+            { icon: 'bi-hdd-network', title: 'Backend & APIs', description: 'Maintainable service layers, API design and application architecture.', tags: ['C# / .NET', 'ASP.NET Core', 'Node.js', 'REST / GraphQL'] },
+            { icon: 'bi-database', title: 'Databases', description: 'Data modelling, queries and integration across document, graph and relational systems.', tags: ['MongoDB', 'Neo4j', 'Oracle', 'SQL Server', 'Redis'] },
+            { icon: 'bi-boxes', title: 'DevOps & deployment', description: 'Containerised environments and reliable local-to-production workflows.', tags: ['Docker', 'Linux', 'CI/CD', 'Windows'] },
+            { icon: 'bi-robot', title: 'AI & automation', description: 'Exploring practical AI tooling and workflow automation.', tags: ['GitHub Copilot', 'Antigravity', 'MCP', 'Ollama', 'Python', 'Playwright'] },
+            { icon: 'bi-diagram-3', title: 'Architecture', description: 'Clear boundaries, dependency injection and testable application design.', tags: ['Clean Architecture', 'DI', 'Repositories', 'DTOs'] }
+        ];
+        const projects = [
+            { title: 'Media player - Angular (v12)', category: 'Web', icon: 'bi-collection-play-fill', description: 'An Angular web app that plays media files sequentially from selected playlists, tracks individual playback progress, and provides standard playback controls at the bottom with playlist switching at the top right.', tags: ['HTML', 'css'], url: 'https://github.com/antlaij/Media-Player' },
+            { title: 'Multi-Level Data Grid with Pagination in js css', category: 'Web', icon: 'bi-layers', description: 'Case Study: Design a responsive, multi-level master-detail Data Grid with expandable rows and pagination using vanilla JavaScript and CSS only.', tags: ['HTML', 'js', 'css'], url: 'js-datagrid' },
+            { title: 'CSS styling demo', category: 'Web', icon: 'bi-layers', description: 'Case Study: Showcase modern CSS features, including drag-and-drop, customizable color themes, CSS Grid layouts, and animations.', tags: ['HTML', 'css', 'js'], url: 'css-styling' },
+            { title: 'CSS Theme switcher', category: 'Web', icon: 'bi-layers', description: 'Case Study: Implement dynamic color theme switching using CSS only, without JavaScript.', tags: ['HTML', 'css'], url: 'css-theme-switcher' },
+        ];
+        // APPLICATION: independent filtering.
+        const state = { category: 'All' }; const visibleProjects = () => projects.filter(p => state.category === 'All' || p.category === state.category);
+        // PRESENTATION: use textContent for configurable text.
+        function el(tag, cls, text) { const x = document.createElement(tag); if (cls) x.className = cls; if (text !== undefined) x.textContent = text; return x } function tags(parent, values) { const row = el('div', 'tags'); values.forEach(v => row.append(el('span', '', v))); parent.append(row) }
+        function drawSkills() { const root = document.getElementById('skillsGrid'); root.replaceChildren(); skills.forEach(s => { const c = el('article', 'card'), i = el('i', s.icon); i.classList.add('bi'); c.append(i, el('h3', '', s.title), el('p', '', s.description)); tags(c, s.tags); root.append(c) }) }
+        function drawFilters() { const root = document.getElementById('filters'); root.replaceChildren();['All', ...new Set(projects.map(p => p.category))].forEach(category => { const b = el('button', 'chip' + (state.category === category ? ' active' : ''), category); b.type = 'button'; b.setAttribute('aria-pressed', String(state.category === category)); b.addEventListener('click', () => { state.category = category; drawFilters(); drawProjects() }); root.append(b) }) }
+        function drawProjects() { const root = document.getElementById('projectsGrid'); root.replaceChildren(); visibleProjects().forEach(p => { const c = el('article', 'card project'), art = el('div', 'project-art'); const icon = el('i', 'bi ' + p.icon); art.append(icon); c.append(art, el('h3', '', p.title), el('p', '', p.description)); tags(c, p.tags); if (p.url) { const a = el('a', 'link', 'View project ↗'); a.href = p.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; c.append(a) } else c.append(el('span', 'link', 'Case study placeholder')); root.append(c) }) }
+        function setTheme(mode) { document.documentElement.dataset.theme = mode; const b = document.getElementById('theme'); b.replaceChildren(el('i', 'bi ' + (mode === 'dark' ? 'bi-sun' : 'bi-moon')), document.createTextNode(mode === 'dark' ? ' Light mode' : ' Dark mode')); b.setAttribute('aria-label', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); try { localStorage.setItem('portfolio-theme', mode) } catch { } }
+        let saved; try { saved = localStorage.getItem('portfolio-theme') } catch { } setTheme(saved === 'light' || saved === 'dark' ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); document.getElementById('theme').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')); document.getElementById('year').textContent = new Date().getFullYear(); drawSkills(); drawFilters(); drawProjects();
+    </script>
+</body>
+
+</html>
